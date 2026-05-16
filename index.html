@@ -1,0 +1,768 @@
+<!doctype html>
+<html lang="pt-BR" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BM Conforto Acústico</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&amp;family=Playfair+Display:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        navy: '#0a1628',
+        navyLight: '#132040',
+        accent: '#3b82f6',
+        surface: '#f8fafc',
+      }
+    }
+  }
+}
+</script>
+  <style>
+html, body { height: 100%; margin: 0; font-family: 'DM Sans', sans-serif; scroll-behavior: smooth; }
+.font-display { font-family: 'Playfair Display', serif; }
+
+/* Animations */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideLeft { from { opacity: 0; transform: translateX(-40px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes scaleIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+@keyframes lineGrow { from { width: 0; } to { width: 60px; } }
+@keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+.anim-fade-up { animation: fadeUp 0.8s ease both; }
+.anim-fade-in { animation: fadeIn 1s ease both; }
+.anim-slide-left { animation: slideLeft 0.8s ease both; }
+.anim-scale-in { animation: scaleIn 0.7s ease both; }
+.anim-line { animation: lineGrow 0.8s ease both; }
+.anim-float { animation: float 4s ease-in-out infinite; }
+
+.delay-1 { animation-delay: 0.15s; }
+.delay-2 { animation-delay: 0.3s; }
+.delay-3 { animation-delay: 0.45s; }
+.delay-4 { animation-delay: 0.6s; }
+.delay-5 { animation-delay: 0.75s; }
+.delay-6 { animation-delay: 0.9s; }
+
+/* Scroll reveal */
+.reveal { opacity: 0; transform: translateY(30px); transition: all 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #0a1628; }
+::-webkit-scrollbar-thumb { background: #3b82f6; border-radius: 3px; }
+
+/* Gradient text */
+.gradient-text { background: linear-gradient(135deg, #3b82f6, #60a5fa, #93c5fd); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+
+/* Hero pattern */
+.hero-pattern {
+  background-image: 
+    linear-gradient(135deg, rgba(10,22,40,0.97) 0%, rgba(19,32,64,0.85) 50%, rgba(10,22,40,0.92) 100%),
+    repeating-linear-gradient(0deg, transparent, transparent 40px, rgba(59,130,246,0.03) 40px, rgba(59,130,246,0.03) 41px),
+    repeating-linear-gradient(90deg, transparent, transparent 40px, rgba(59,130,246,0.03) 40px, rgba(59,130,246,0.03) 41px);
+}
+
+/* Card hover */
+.card-hover { transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
+.card-hover:hover { transform: translateY(-6px); box-shadow: 0 20px 60px rgba(59,130,246,0.15); }
+
+/* Nav */
+.nav-link { position: relative; }
+.nav-link::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 0; height: 2px; background: #3b82f6; transition: width 0.3s ease; }
+.nav-link:hover::after { width: 100%; }
+
+/* Image placeholder gradients */
+.img-apartment { background: linear-gradient(135deg, #1e3a5f 0%, #0a1628 40%, #1a365d 70%, #2563eb22 100%); }
+.img-house { background: linear-gradient(135deg, #1a3c34 0%, #0a1628 50%, #134e4a 100%); }
+.img-commercial { background: linear-gradient(135deg, #312e81 0%, #0a1628 50%, #1e1b4b 100%); }
+.img-project1 { background: linear-gradient(160deg, #0f172a 0%, #1e40af33 50%, #0a1628 100%); }
+.img-project2 { background: linear-gradient(160deg, #0a1628 0%, #0e749022 50%, #134e4a 100%); }
+.img-project3 { background: linear-gradient(160deg, #1e1b4b 0%, #7c3aed22 50%, #0a1628 100%); }
+.img-project4 { background: linear-gradient(160deg, #0a1628 0%, #f59e0b11 50%, #78350f44 100%); }
+
+/* Mobile menu */
+.mobile-menu { transform: translateX(100%); transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
+.mobile-menu.open { transform: translateX(0); }
+
+/* Testimonial */
+.testimonial-card { border-left: 3px solid #3b82f6; }
+
+/* Button glow */
+.btn-glow { position: relative; overflow: hidden; }
+.btn-glow::before { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 60%); opacity: 0; transition: opacity 0.4s; }
+.btn-glow:hover::before { opacity: 1; }
+</style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full">
+  <div id="app-wrapper" class="w-full h-full overflow-auto bg-white">
+   <!-- Header -->
+   <header id="header" class="fixed top-0 left-0 w-full z-50 transition-all duration-500" style="background: transparent;">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="flex items-center justify-between h-16 lg:h-20">
+      <!-- Logo --> <a href="#inicio" class="flex items-center gap-2 group">
+       <div class="flex items-center gap-2">
+        <div class="w-8 h-8 lg:w-10 lg:h-10 rounded-lg bg-accent flex items-center justify-center">
+         <svg width="20" height="20" viewbox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" /><line x1="3" y1="9" x2="21" y2="9" /><line x1="9" y1="3" x2="9" y2="21" />
+         </svg>
+        </div><span id="logo-text" class="text-white font-bold text-lg lg:text-xl tracking-tight">BM <span class="text-accent">Conforto</span></span>
+       </div></a> <!-- Desktop Nav -->
+      <nav class="hidden lg:flex items-center gap-8" role="navigation" aria-label="Navegação principal">
+       <a href="#inicio" class="nav-link text-white/80 hover:text-white text-sm font-medium transition-colors">Início</a> <a href="#produtos" class="nav-link text-white/80 hover:text-white text-sm font-medium transition-colors">Produtos</a> <a href="#solucoes" class="nav-link text-white/80 hover:text-white text-sm font-medium transition-colors">Soluções</a> <a href="#projetos" class="nav-link text-white/80 hover:text-white text-sm font-medium transition-colors">Projetos</a> <a href="#sobre" class="nav-link text-white/80 hover:text-white text-sm font-medium transition-colors">Sobre</a> <a href="#contato" class="nav-link text-white/80 hover:text-white text-sm font-medium transition-colors">Contato</a>
+      </nav><!-- CTA + Mobile toggle -->
+      <div class="flex items-center gap-3">
+       <a href="#contato" id="header-cta" class="hidden sm:inline-flex items-center gap-2 bg-accent hover:bg-blue-600 text-white text-sm font-semibold px-5 py-2.5 rounded-lg transition-all btn-glow"> <i data-lucide="calculator" style="width:16px;height:16px;"></i> <span>Orçamento</span> </a> <button id="menu-toggle" class="lg:hidden text-white p-2" aria-label="Abrir menu"> <i data-lucide="menu" style="width:24px;height:24px;"></i> </button>
+      </div>
+     </div>
+    </div>
+   </header><!-- Mobile Menu -->
+   <div id="mobile-menu" class="mobile-menu fixed inset-0 z-[60] bg-navy" role="dialog" aria-label="Menu mobile">
+    <div class="flex items-center justify-between px-6 h-16">
+     <span class="text-white font-bold text-xl">BM <span class="text-accent">Conforto</span></span> <button id="menu-close" class="text-white p-2" aria-label="Fechar menu"><i data-lucide="x" style="width:24px;height:24px;"></i></button>
+    </div>
+    <nav class="flex flex-col items-center gap-6 mt-12">
+     <a href="#inicio" class="mobile-nav text-white text-xl font-medium">Início</a> <a href="#produtos" class="mobile-nav text-white text-xl font-medium">Produtos</a> <a href="#solucoes" class="mobile-nav text-white text-xl font-medium">Soluções</a> <a href="#projetos" class="mobile-nav text-white text-xl font-medium">Projetos</a> <a href="#sobre" class="mobile-nav text-white text-xl font-medium">Sobre</a> <a href="#contato" class="mobile-nav text-white text-xl font-medium">Contato</a> <a href="#contato" class="mt-4 bg-accent text-white px-8 py-3 rounded-lg font-semibold">Solicitar Orçamento</a>
+    </nav>
+   </div><!-- Hero Section -->
+   <section id="inicio" class="hero-pattern relative w-full" style="min-height: 100%;">
+    <div class="absolute inset-0 overflow-hidden">
+     <div class="absolute top-20 right-10 w-72 h-72 bg-accent/5 rounded-full blur-3xl anim-float"></div>
+     <div class="absolute bottom-20 left-10 w-96 h-96 bg-blue-900/20 rounded-full blur-3xl anim-float delay-3"></div><!-- Window SVG illustration -->
+     <svg class="absolute right-0 top-1/2 -translate-y-1/2 opacity-[0.04] hidden lg:block" width="600" height="600" viewbox="0 0 200 200"><rect x="20" y="20" width="160" height="160" rx="4" fill="none" stroke="white" stroke-width="1.5" /><line x1="100" y1="20" x2="100" y2="180" stroke="white" stroke-width="1" /><line x1="20" y1="100" x2="180" y2="100" stroke="white" stroke-width="1" /><rect x="30" y="30" width="60" height="60" rx="2" fill="none" stroke="white" stroke-width="0.5" /><rect x="110" y="30" width="60" height="60" rx="2" fill="none" stroke="white" stroke-width="0.5" /><rect x="30" y="110" width="60" height="60" rx="2" fill="none" stroke="white" stroke-width="0.5" /><rect x="110" y="110" width="60" height="60" rx="2" fill="none" stroke="white" stroke-width="0.5" />
+     </svg>
+    </div>
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col justify-center" style="min-height: 100%; padding-top: 120px; padding-bottom: 80px;">
+     <div class="max-w-3xl">
+      <div class="flex items-center gap-3 mb-6 anim-fade-up">
+       <div class="h-px w-12 bg-accent anim-line"></div><span class="text-accent text-sm font-semibold uppercase tracking-widest">Esquadrias Acústicas Premium</span>
+      </div>
+      <h1 id="hero-title" class="font-display text-4xl sm:text-5xl lg:text-7xl font-bold text-white leading-tight anim-fade-up delay-1">Silêncio, conforto e elegância para seu ambiente</h1>
+      <p id="hero-subtitle" class="mt-6 text-lg sm:text-xl text-white/60 max-w-xl leading-relaxed anim-fade-up delay-2">Esquadrias de alumínio e janelas acústicas de alto padrão, projetadas para transformar seu espaço com tecnologia e sofisticação.</p>
+      <div class="flex flex-wrap gap-4 mt-10 anim-fade-up delay-3">
+       <a href="#contato" id="hero-cta" class="inline-flex items-center gap-2 bg-accent hover:bg-blue-600 text-white font-semibold px-8 py-4 rounded-lg text-base transition-all btn-glow group"> <span>Solicite seu Orçamento</span> <i data-lucide="arrow-right" style="width:18px;height:18px;" class="group-hover:translate-x-1 transition-transform"></i> </a> <a href="#produtos" class="inline-flex items-center gap-2 border border-white/20 hover:border-white/40 text-white font-medium px-8 py-4 rounded-lg text-base transition-all"> <span>Ver Produtos</span> </a>
+      </div><!-- Stats -->
+      <div class="grid grid-cols-3 gap-6 mt-16 max-w-lg anim-fade-up delay-4">
+       <div>
+        <p class="text-3xl lg:text-4xl font-bold gradient-text">15+</p>
+        <p class="text-white/40 text-xs mt-1">Anos de experiência</p>
+       </div>
+       <div>
+        <p class="text-3xl lg:text-4xl font-bold gradient-text">2k+</p>
+        <p class="text-white/40 text-xs mt-1">Projetos entregues</p>
+       </div>
+       <div>
+        <p class="text-3xl lg:text-4xl font-bold gradient-text">45dB</p>
+        <p class="text-white/40 text-xs mt-1">Redução acústica</p>
+       </div>
+      </div>
+     </div>
+    </div><!-- Scroll indicator -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 anim-fade-in delay-5">
+     <span class="text-white/30 text-xs tracking-widest uppercase">Scroll</span>
+     <div class="w-px h-8 bg-gradient-to-b from-accent to-transparent"></div>
+    </div>
+   </section><!-- Benefits -->
+   <section class="w-full bg-white py-20 lg:py-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="text-center mb-16 reveal">
+      <span class="text-accent text-sm font-semibold uppercase tracking-widest">Por que escolher</span>
+      <h2 class="font-display text-3xl lg:text-5xl font-bold text-navy mt-3">Benefícios Exclusivos</h2>
+      <div class="w-16 h-1 bg-accent mx-auto mt-4 rounded-full"></div>
+     </div>
+     <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="reveal card-hover bg-surface border border-gray-100 rounded-2xl p-8 text-center group">
+       <div class="w-14 h-14 bg-accent/10 rounded-xl flex items-center justify-center mx-auto mb-5 group-hover:bg-accent/20 transition-colors">
+        <i data-lucide="volume-x" style="width:28px;height:28px;color:#3b82f6;"></i>
+       </div>
+       <h3 class="font-semibold text-navy text-lg">Isolamento Acústico</h3>
+       <p class="text-gray-500 text-sm mt-3 leading-relaxed">Redução de até 45dB de ruído externo para máximo conforto e tranquilidade.</p>
+      </div>
+      <div class="reveal delay-1 card-hover bg-surface border border-gray-100 rounded-2xl p-8 text-center group">
+       <div class="w-14 h-14 bg-accent/10 rounded-xl flex items-center justify-center mx-auto mb-5 group-hover:bg-accent/20 transition-colors">
+        <i data-lucide="shield" style="width:28px;height:28px;color:#3b82f6;"></i>
+       </div>
+       <h3 class="font-semibold text-navy text-lg">Durabilidade</h3>
+       <p class="text-gray-500 text-sm mt-3 leading-relaxed">Alumínio de alta qualidade com tratamento anticorrosivo e vida útil superior.</p>
+      </div>
+      <div class="reveal delay-2 card-hover bg-surface border border-gray-100 rounded-2xl p-8 text-center group">
+       <div class="w-14 h-14 bg-accent/10 rounded-xl flex items-center justify-center mx-auto mb-5 group-hover:bg-accent/20 transition-colors">
+        <i data-lucide="pen-tool" style="width:28px;height:28px;color:#3b82f6;"></i>
+       </div>
+       <h3 class="font-semibold text-navy text-lg">Design Moderno</h3>
+       <p class="text-gray-500 text-sm mt-3 leading-relaxed">Linhas minimalistas que valorizam a arquitetura contemporânea do seu projeto.</p>
+      </div>
+      <div class="reveal delay-3 card-hover bg-surface border border-gray-100 rounded-2xl p-8 text-center group">
+       <div class="w-14 h-14 bg-accent/10 rounded-xl flex items-center justify-center mx-auto mb-5 group-hover:bg-accent/20 transition-colors">
+        <i data-lucide="thermometer" style="width:28px;height:28px;color:#3b82f6;"></i>
+       </div>
+       <h3 class="font-semibold text-navy text-lg">Eficiência Térmica</h3>
+       <p class="text-gray-500 text-sm mt-3 leading-relaxed">Vedação perfeita que reduz troca de calor e economiza energia.</p>
+      </div>
+     </div>
+    </div>
+   </section><!-- Products -->
+   <section id="produtos" class="w-full bg-navy py-20 lg:py-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="text-center mb-16 reveal">
+      <span class="text-accent text-sm font-semibold uppercase tracking-widest">Nossos Produtos</span>
+      <h2 class="font-display text-3xl lg:text-5xl font-bold text-white mt-3">Linha Premium de Esquadrias</h2>
+      <div class="w-16 h-1 bg-accent mx-auto mt-4 rounded-full"></div>
+     </div>
+     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="reveal card-hover group rounded-2xl overflow-hidden bg-navyLight border border-white/5">
+       <div class="aspect-[4/3] img-project1 relative overflow-hidden">
+        <div class="absolute inset-0 flex items-center justify-center">
+         <svg width="80" height="80" viewbox="0 0 100 100" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="1"><rect x="10" y="15" width="80" height="70" rx="3" /><line x1="50" y1="15" x2="50" y2="85" /><line x1="10" y1="50" x2="90" y2="50" />
+         </svg>
+        </div>
+        <div class="absolute inset-0 bg-accent/0 group-hover:bg-accent/10 transition-colors duration-500"></div>
+       </div>
+       <div class="p-6">
+        <h3 class="text-white font-semibold text-lg">Janela Acústica de Correr</h3>
+        <p class="text-white/50 text-sm mt-2">Ideal para grandes vãos com isolamento de até 42dB.</p>
+        <div class="flex items-center gap-2 mt-4 text-accent text-sm font-medium group-hover:gap-3 transition-all">
+         <span>Saiba mais</span><i data-lucide="arrow-right" style="width:14px;height:14px;"></i>
+        </div>
+       </div>
+      </div>
+      <div class="reveal delay-1 card-hover group rounded-2xl overflow-hidden bg-navyLight border border-white/5">
+       <div class="aspect-[4/3] img-project2 relative overflow-hidden">
+        <div class="absolute inset-0 flex items-center justify-center">
+         <svg width="80" height="80" viewbox="0 0 100 100" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="1"><rect x="15" y="10" width="70" height="80" rx="3" /><rect x="20" y="15" width="25" height="35" rx="1" /><rect x="55" y="15" width="25" height="35" rx="1" />
+         </svg>
+        </div>
+        <div class="absolute inset-0 bg-accent/0 group-hover:bg-accent/10 transition-colors duration-500"></div>
+       </div>
+       <div class="p-6">
+        <h3 class="text-white font-semibold text-lg">Porta de Giro Acústica</h3>
+        <p class="text-white/50 text-sm mt-2">Elegância e vedação perfeita para ambientes de alto padrão.</p>
+        <div class="flex items-center gap-2 mt-4 text-accent text-sm font-medium group-hover:gap-3 transition-all">
+         <span>Saiba mais</span><i data-lucide="arrow-right" style="width:14px;height:14px;"></i>
+        </div>
+       </div>
+      </div>
+      <div class="reveal delay-2 card-hover group rounded-2xl overflow-hidden bg-navyLight border border-white/5">
+       <div class="aspect-[4/3] img-project3 relative overflow-hidden">
+        <div class="absolute inset-0 flex items-center justify-center">
+         <svg width="80" height="80" viewbox="0 0 100 100" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="1"><rect x="10" y="10" width="80" height="80" rx="3" /><line x1="10" y1="50" x2="90" y2="50" /><line x1="35" y1="10" x2="35" y2="50" /><line x1="65" y1="10" x2="65" y2="50" />
+         </svg>
+        </div>
+        <div class="absolute inset-0 bg-accent/0 group-hover:bg-accent/10 transition-colors duration-500"></div>
+       </div>
+       <div class="p-6">
+        <h3 class="text-white font-semibold text-lg">Esquadria Maxim-Ar</h3>
+        <p class="text-white/50 text-sm mt-2">Ventilação controlada com máximo isolamento acústico.</p>
+        <div class="flex items-center gap-2 mt-4 text-accent text-sm font-medium group-hover:gap-3 transition-all">
+         <span>Saiba mais</span><i data-lucide="arrow-right" style="width:14px;height:14px;"></i>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Applications -->
+   <section id="solucoes" class="w-full bg-white py-20 lg:py-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="text-center mb-16 reveal">
+      <span class="text-accent text-sm font-semibold uppercase tracking-widest">Aplicações</span>
+      <h2 class="font-display text-3xl lg:text-5xl font-bold text-navy mt-3">Soluções para cada ambiente</h2>
+      <div class="w-16 h-1 bg-accent mx-auto mt-4 rounded-full"></div>
+     </div>
+     <div class="grid lg:grid-cols-3 gap-6">
+      <div class="reveal card-hover group rounded-2xl overflow-hidden border border-gray-100">
+       <div class="aspect-[16/10] img-apartment relative">
+        <div class="absolute inset-0 flex items-end p-6">
+         <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent"></div>
+         <div class="relative">
+          <div class="w-10 h-10 bg-accent rounded-lg flex items-center justify-center mb-3">
+           <i data-lucide="building-2" style="width:20px;height:20px;color:white;"></i>
+          </div>
+          <h3 class="text-white font-bold text-xl">Apartamentos</h3>
+          <p class="text-white/60 text-sm mt-1">Conforto acústico para vida urbana com máxima privacidade.</p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div class="reveal delay-1 card-hover group rounded-2xl overflow-hidden border border-gray-100">
+       <div class="aspect-[16/10] img-house relative">
+        <div class="absolute inset-0 flex items-end p-6">
+         <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent"></div>
+         <div class="relative">
+          <div class="w-10 h-10 bg-accent rounded-lg flex items-center justify-center mb-3">
+           <i data-lucide="home" style="width:20px;height:20px;color:white;"></i>
+          </div>
+          <h3 class="text-white font-bold text-xl">Casas</h3>
+          <p class="text-white/60 text-sm mt-1">Elegância e isolamento para residências de alto padrão.</p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div class="reveal delay-2 card-hover group rounded-2xl overflow-hidden border border-gray-100">
+       <div class="aspect-[16/10] img-commercial relative">
+        <div class="absolute inset-0 flex items-end p-6">
+         <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent"></div>
+         <div class="relative">
+          <div class="w-10 h-10 bg-accent rounded-lg flex items-center justify-center mb-3">
+           <i data-lucide="briefcase" style="width:20px;height:20px;color:white;"></i>
+          </div>
+          <h3 class="text-white font-bold text-xl">Salas Comerciais</h3>
+          <p class="text-white/60 text-sm mt-1">Produtividade e concentração com ambiente silencioso.</p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Projects -->
+   <section id="projetos" class="w-full bg-surface py-20 lg:py-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="text-center mb-16 reveal">
+      <span class="text-accent text-sm font-semibold uppercase tracking-widest">Portfólio</span>
+      <h2 class="font-display text-3xl lg:text-5xl font-bold text-navy mt-3">Projetos Realizados</h2>
+      <div class="w-16 h-1 bg-accent mx-auto mt-4 rounded-full"></div>
+     </div>
+     <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="reveal aspect-square rounded-xl img-project1 relative overflow-hidden group cursor-pointer">
+       <div class="absolute inset-0 bg-accent/0 group-hover:bg-accent/20 transition-all duration-500 flex items-center justify-center">
+        <i data-lucide="maximize-2" style="width:24px;height:24px;color:white;" class="opacity-0 group-hover:opacity-100 transition-opacity"></i>
+       </div>
+       <div class="absolute bottom-3 left-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity">
+        <p class="text-white text-xs font-medium">Cobertura Jardins — SP</p>
+       </div>
+      </div>
+      <div class="reveal delay-1 aspect-square rounded-xl img-project2 relative overflow-hidden group cursor-pointer">
+       <div class="absolute inset-0 bg-accent/0 group-hover:bg-accent/20 transition-all duration-500 flex items-center justify-center">
+        <i data-lucide="maximize-2" style="width:24px;height:24px;color:white;" class="opacity-0 group-hover:opacity-100 transition-opacity"></i>
+       </div>
+       <div class="absolute bottom-3 left-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity">
+        <p class="text-white text-xs font-medium">Residência Alphaville</p>
+       </div>
+      </div>
+      <div class="reveal delay-2 aspect-square rounded-xl img-project3 relative overflow-hidden group cursor-pointer">
+       <div class="absolute inset-0 bg-accent/0 group-hover:bg-accent/20 transition-all duration-500 flex items-center justify-center">
+        <i data-lucide="maximize-2" style="width:24px;height:24px;color:white;" class="opacity-0 group-hover:opacity-100 transition-opacity"></i>
+       </div>
+       <div class="absolute bottom-3 left-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity">
+        <p class="text-white text-xs font-medium">Escritório Faria Lima</p>
+       </div>
+      </div>
+      <div class="reveal delay-3 aspect-square rounded-xl img-project4 relative overflow-hidden group cursor-pointer">
+       <div class="absolute inset-0 bg-accent/0 group-hover:bg-accent/20 transition-all duration-500 flex items-center justify-center">
+        <i data-lucide="maximize-2" style="width:24px;height:24px;color:white;" class="opacity-0 group-hover:opacity-100 transition-opacity"></i>
+       </div>
+       <div class="absolute bottom-3 left-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity">
+        <p class="text-white text-xs font-medium">Casa de Praia — Guarujá</p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Testimonials -->
+   <section class="w-full bg-navy py-20 lg:py-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="text-center mb-16 reveal">
+      <span class="text-accent text-sm font-semibold uppercase tracking-widest">Depoimentos</span>
+      <h2 class="font-display text-3xl lg:text-5xl font-bold text-white mt-3">O que dizem nossos clientes</h2>
+      <div class="w-16 h-1 bg-accent mx-auto mt-4 rounded-full"></div>
+     </div>
+     <div class="grid md:grid-cols-3 gap-6">
+      <div class="reveal testimonial-card bg-navyLight rounded-xl p-6">
+       <div class="flex gap-1 mb-4">
+        <i data-lucide="star" style="width:16px;height:16px;color:#fbbf24;fill:#fbbf24;"></i> <i data-lucide="star" style="width:16px;height:16px;color:#fbbf24;fill:#fbbf24;"></i> <i data-lucide="star" style="width:16px;height:16px;color:#fbbf24;fill:#fbbf24;"></i> <i data-lucide="star" style="width:16px;height:16px;color:#fbbf24;fill:#fbbf24;"></i> <i data-lucide="star" style="width:16px;height:16px;color:#fbbf24;fill:#fbbf24;"></i>
+       </div>
+       <p class="text-white/70 text-sm leading-relaxed italic">"A diferença foi imediata. Moramos na Paulista e agora dormimos em silêncio absoluto. Qualidade impecável."</p>
+       <div class="flex items-center gap-3 mt-5">
+        <div class="w-10 h-10 rounded-full bg-accent/20 flex items-center justify-center text-accent font-bold text-sm">
+         RC
+        </div>
+        <div>
+         <p class="text-white text-sm font-medium">Renata Costa</p>
+         <p class="text-white/40 text-xs">Apartamento — São Paulo</p>
+        </div>
+       </div>
+      </div>
+      <div class="reveal delay-1 testimonial-card bg-navyLight rounded-xl p-6">
+       <div class="flex gap-1 mb-4">
+        <i data-lucide="star" style="width:16px;height:16px;color:#fbbf24;fill:#fbbf24;"></i> <i data-lucide="star" style="width:16px;height:16px;color:#fbbf24;fill:#fbbf24;"></i> <i data-lucide="star" style="width:16px;height:16px;color:#fbbf24;fill:#fbbf24;"></i> <i data-lucide="star" style="width:16px;height:16px;color:#fbbf24;fill:#fbbf24;"></i> <i data-lucide="star" style="width:16px;height:16px;color:#fbbf24;fill:#fbbf24;"></i>
+       </div>
+       <p class="text-white/70 text-sm leading-relaxed italic">"Investimos nas esquadrias para nosso escritório e a produtividade da equipe aumentou visivelmente. Excelente!"</p>
+       <div class="flex items-center gap-3 mt-5">
+        <div class="w-10 h-10 rounded-full bg-accent/20 flex items-center justify-center text-accent font-bold text-sm">
+         ML
+        </div>
+        <div>
+         <p class="text-white text-sm font-medium">Marcos Lima</p>
+         <p class="text-white/40 text-xs">Escritório — Campinas</p>
+        </div>
+       </div>
+      </div>
+      <div class="reveal delay-2 testimonial-card bg-navyLight rounded-xl p-6">
+       <div class="flex gap-1 mb-4">
+        <i data-lucide="star" style="width:16px;height:16px;color:#fbbf24;fill:#fbbf24;"></i> <i data-lucide="star" style="width:16px;height:16px;color:#fbbf24;fill:#fbbf24;"></i> <i data-lucide="star" style="width:16px;height:16px;color:#fbbf24;fill:#fbbf24;"></i> <i data-lucide="star" style="width:16px;height:16px;color:#fbbf24;fill:#fbbf24;"></i> <i data-lucide="star" style="width:16px;height:16px;color:#fbbf24;fill:#fbbf24;"></i>
+       </div>
+       <p class="text-white/70 text-sm leading-relaxed italic">"Design sofisticado e instalação perfeita. As janelas transformaram completamente a fachada da nossa casa."</p>
+       <div class="flex items-center gap-3 mt-5">
+        <div class="w-10 h-10 rounded-full bg-accent/20 flex items-center justify-center text-accent font-bold text-sm">
+         AF
+        </div>
+        <div>
+         <p class="text-white text-sm font-medium">Ana Ferreira</p>
+         <p class="text-white/40 text-xs">Casa — Alphaville</p>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- About -->
+   <section id="sobre" class="w-full bg-white py-20 lg:py-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+      <div class="reveal">
+       <span class="text-accent text-sm font-semibold uppercase tracking-widest">Sobre nós</span>
+       <h2 id="about-title" class="font-display text-3xl lg:text-5xl font-bold text-navy mt-3">Excelência em Esquadrias Acústicas</h2>
+       <div class="w-16 h-1 bg-accent mt-4 rounded-full"></div>
+       <p id="about-text" class="text-gray-600 mt-6 leading-relaxed">Há mais de 15 anos no mercado, a AcustiMax é referência em esquadrias de alumínio e janelas acústicas de alto padrão. Combinamos tecnologia de ponta, materiais premium e profissionais altamente qualificados para entregar projetos que superam expectativas.</p>
+       <div class="grid grid-cols-2 gap-6 mt-8">
+        <div class="flex items-start gap-3">
+         <div class="w-8 h-8 rounded-lg bg-accent/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+          <i data-lucide="check-circle" style="width:16px;height:16px;color:#3b82f6;"></i>
+         </div>
+         <div>
+          <p class="text-navy font-medium text-sm">Garantia estendida</p>
+          <p class="text-gray-400 text-xs mt-0.5">10 anos em todos os produtos</p>
+         </div>
+        </div>
+        <div class="flex items-start gap-3">
+         <div class="w-8 h-8 rounded-lg bg-accent/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+          <i data-lucide="check-circle" style="width:16px;height:16px;color:#3b82f6;"></i>
+         </div>
+         <div>
+          <p class="text-navy font-medium text-sm">Instalação própria</p>
+          <p class="text-gray-400 text-xs mt-0.5">Equipe técnica especializada</p>
+         </div>
+        </div>
+        <div class="flex items-start gap-3">
+         <div class="w-8 h-8 rounded-lg bg-accent/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+          <i data-lucide="check-circle" style="width:16px;height:16px;color:#3b82f6;"></i>
+         </div>
+         <div>
+          <p class="text-navy font-medium text-sm">Normas ABNT</p>
+          <p class="text-gray-400 text-xs mt-0.5">Certificação completa</p>
+         </div>
+        </div>
+        <div class="flex items-start gap-3">
+         <div class="w-8 h-8 rounded-lg bg-accent/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+          <i data-lucide="check-circle" style="width:16px;height:16px;color:#3b82f6;"></i>
+         </div>
+         <div>
+          <p class="text-navy font-medium text-sm">Projeto sob medida</p>
+          <p class="text-gray-400 text-xs mt-0.5">Personalização total</p>
+         </div>
+        </div>
+       </div>
+      </div>
+      <div class="reveal delay-2 relative">
+       <div class="aspect-[4/3] rounded-2xl img-project1 relative overflow-hidden">
+        <div class="absolute inset-0 flex items-center justify-center">
+         <svg width="120" height="120" viewbox="0 0 200 200" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1.5"><rect x="20" y="20" width="160" height="160" rx="8" /><line x1="100" y1="20" x2="100" y2="180" /><line x1="20" y1="100" x2="180" y2="100" />
+         </svg>
+        </div>
+       </div>
+       <div class="absolute -bottom-4 -left-4 bg-accent text-white rounded-xl p-4 shadow-lg shadow-accent/20">
+        <p class="text-3xl font-bold">15+</p>
+        <p class="text-sm text-white/80">Anos de excelência</p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Contact -->
+   <section id="contato" class="w-full bg-surface py-20 lg:py-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="text-center mb-16 reveal">
+      <span class="text-accent text-sm font-semibold uppercase tracking-widest">Fale Conosco</span>
+      <h2 class="font-display text-3xl lg:text-5xl font-bold text-navy mt-3">Solicite seu Orçamento</h2>
+      <div class="w-16 h-1 bg-accent mx-auto mt-4 rounded-full"></div>
+     </div>
+     <div class="grid lg:grid-cols-5 gap-8">
+      <div class="lg:col-span-3 reveal">
+       <form id="contact-form" class="bg-white rounded-2xl p-6 lg:p-8 shadow-sm border border-gray-100">
+        <div class="grid sm:grid-cols-2 gap-4">
+         <div>
+          <label for="name" class="block text-sm font-medium text-navy mb-1.5">Nome</label> <input type="text" id="name" placeholder="Seu nome completo" class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-accent focus:ring-2 focus:ring-accent/20 outline-none text-sm transition-all">
+         </div>
+         <div>
+          <label for="email" class="block text-sm font-medium text-navy mb-1.5">E-mail</label> <input type="email" id="email" placeholder="seu@email.com" class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-accent focus:ring-2 focus:ring-accent/20 outline-none text-sm transition-all">
+         </div>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-4 mt-4">
+         <div>
+          <label for="phone" class="block text-sm font-medium text-navy mb-1.5">Telefone</label> <input type="tel" id="phone" placeholder="(11) 99999-9999" class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-accent focus:ring-2 focus:ring-accent/20 outline-none text-sm transition-all">
+         </div>
+         <div>
+          <label for="type" class="block text-sm font-medium text-navy mb-1.5">Tipo de Projeto</label> <select id="type" class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-accent focus:ring-2 focus:ring-accent/20 outline-none text-sm transition-all text-gray-600"> <option>Apartamento</option> <option>Casa</option> <option>Sala Comercial</option> <option>Outro</option> </select>
+         </div>
+        </div>
+        <div class="mt-4">
+         <label for="message" class="block text-sm font-medium text-navy mb-1.5">Mensagem</label> <textarea id="message" rows="4" placeholder="Descreva seu projeto..." class="w-full px-4 py-3 rounded-lg border border-gray-200 focus:border-accent focus:ring-2 focus:ring-accent/20 outline-none text-sm transition-all resize-none"></textarea>
+        </div><button type="submit" class="mt-5 w-full bg-accent hover:bg-blue-600 text-white font-semibold py-3.5 rounded-lg transition-all btn-glow flex items-center justify-center gap-2"> <i data-lucide="send" style="width:16px;height:16px;"></i> <span>Enviar Solicitação</span> </button>
+        <div id="form-success" class="hidden mt-4 bg-green-50 border border-green-200 text-green-700 rounded-lg p-4 text-sm text-center">
+         ✅ Mensagem enviada com sucesso! Entraremos em contato em breve.
+        </div>
+       </form>
+      </div>
+      <div class="lg:col-span-2 reveal delay-2 space-y-4">
+       <div class="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm">
+        <div class="flex items-start gap-4">
+         <div class="w-10 h-10 bg-green-500 rounded-lg flex items-center justify-center flex-shrink-0">
+          <i data-lucide="message-circle" style="width:20px;height:20px;color:white;"></i>
+         </div>
+         <div>
+          <p class="text-navy font-semibold">WhatsApp</p>
+          <p id="whatsapp-display" class="text-gray-500 text-sm mt-1">(11) 96451-3256</p>
+          <p class="text-accent text-sm mt-1 font-medium">Resposta imediata</p>
+         </div>
+        </div>
+       </div>
+       <div class="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm">
+        <div class="flex items-start gap-4">
+         <div class="w-10 h-10 bg-accent rounded-lg flex items-center justify-center flex-shrink-0">
+          <i data-lucide="mail" style="width:20px;height:20px;color:white;"></i>
+         </div>
+         <div>
+          <p class="text-navy font-semibold">E-mail</p>
+          <p class="text-gray-500 text-sm mt-1">contato@acustimax.com.br</p>
+         </div>
+        </div>
+       </div>
+       <div class="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm">
+        <div class="flex items-start gap-4">
+         <div class="w-10 h-10 bg-navy rounded-lg flex items-center justify-center flex-shrink-0">
+          <i data-lucide="map-pin" style="width:20px;height:20px;color:white;"></i>
+         </div>
+         <div>
+          <p class="text-navy font-semibold">Showroom</p>
+          <p id="address-display" class="text-gray-500 text-sm mt-1">Av. Paulista, 1000 — São Paulo, SP</p>
+          <p class="text-gray-400 text-xs mt-1">Seg-Sex: 9h às 18h | Sáb: 9h às 13h</p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Footer -->
+   <footer class="w-full bg-navy py-12 border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+     <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+      <div>
+       <div class="flex items-center gap-2 mb-4">
+        <div class="w-8 h-8 rounded-lg bg-accent flex items-center justify-center">
+         <svg width="18" height="18" viewbox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" /><line x1="3" y1="9" x2="21" y2="9" /><line x1="9" y1="3" x2="9" y2="21" />
+         </svg>
+        </div><span class="text-white font-bold text-lg">BM <span class="text-accent">Conforto</span></span>
+       </div>
+       <p class="text-white/40 text-sm leading-relaxed">Transformando ambientes com silêncio, conforto e tecnologia de ponta em esquadrias.</p>
+      </div>
+      <div>
+       <h4 class="text-white font-semibold text-sm mb-4">Produtos</h4>
+       <ul class="space-y-2">
+        <li><a href="#produtos" class="text-white/40 hover:text-accent text-sm transition-colors">Janelas Acústicas</a></li>
+        <li><a href="#produtos" class="text-white/40 hover:text-accent text-sm transition-colors">Portas de Giro</a></li>
+        <li><a href="#produtos" class="text-white/40 hover:text-accent text-sm transition-colors">Esquadrias Maxim-Ar</a></li>
+        <li><a href="#produtos" class="text-white/40 hover:text-accent text-sm transition-colors">Fachadas</a></li>
+       </ul>
+      </div>
+      <div>
+       <h4 class="text-white font-semibold text-sm mb-4">Institucional</h4>
+       <ul class="space-y-2">
+        <li><a href="#sobre" class="text-white/40 hover:text-accent text-sm transition-colors">Sobre nós</a></li>
+        <li><a href="#projetos" class="text-white/40 hover:text-accent text-sm transition-colors">Projetos</a></li>
+        <li><a href="#contato" class="text-white/40 hover:text-accent text-sm transition-colors">Contato</a></li>
+       </ul>
+      </div>
+      <div>
+       <h4 class="text-white font-semibold text-sm mb-4">Redes Sociais</h4>
+       <div class="flex gap-3">
+        <a href="https://instagram.com/bm.confortoacustico" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-lg bg-white/5 hover:bg-accent/20 flex items-center justify-center transition-colors"> <i data-lucide="instagram" style="width:18px;height:18px;color:rgba(255,255,255,0.6);"></i> </a> <a href="#" class="w-10 h-10 rounded-lg bg-white/5 hover:bg-accent/20 flex items-center justify-center transition-colors"> <i data-lucide="facebook" style="width:18px;height:18px;color:rgba(255,255,255,0.6);"></i> </a> <a href="#" class="w-10 h-10 rounded-lg bg-white/5 hover:bg-accent/20 flex items-center justify-center transition-colors"> <i data-lucide="linkedin" style="width:18px;height:18px;color:rgba(255,255,255,0.6);"></i> </a>
+       </div>
+      </div>
+     </div>
+     <div class="border-t border-white/5 mt-10 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p class="text-white/30 text-xs">© 2024 BM Conforto Acústico. Todos os direitos reservados.</p>
+      <p class="text-white/30 text-xs">Qualidade, tecnologia e confiança.</p>
+     </div>
+    </div>
+   </footer>
+  </div>
+  <script>
+// Default config
+const defaultConfig = {
+  background_color: '#0a1628',
+  surface_color: '#f8fafc',
+  text_color: '#0a1628',
+  primary_action_color: '#3b82f6',
+  secondary_action_color: '#132040',
+  font_family: 'DM Sans',
+  font_size: 16,
+  hero_title: 'Silêncio, conforto e elegância para seu ambiente',
+  hero_subtitle: 'Esquadrias de alumínio e janelas acústicas de alto padrão, projetadas para transformar seu espaço com tecnologia e sofisticação.',
+  cta_text: 'Solicite seu Orçamento',
+  about_title: 'Excelência em Esquadrias Acústicas',
+  about_text: 'Há mais de 15 anos no mercado, a AcustiMax é referência em esquadrias de alumínio e janelas acústicas de alto padrão. Combinamos tecnologia de ponta, materiais premium e profissionais altamente qualificados para entregar projetos que superam expectativas.',
+  whatsapp_number: '(11) 96451-3256',
+  company_address: 'Av. Paulista, 1000 — São Paulo, SP',
+  instagram_handle: '@bm.confortoacustico'
+};
+
+function applyConfig(config) {
+  const bg = config.background_color || defaultConfig.background_color;
+  const surface = config.surface_color || defaultConfig.surface_color;
+  const text = config.text_color || defaultConfig.text_color;
+  const primary = config.primary_action_color || defaultConfig.primary_action_color;
+  const secondary = config.secondary_action_color || defaultConfig.secondary_action_color;
+  const font = config.font_family || defaultConfig.font_family;
+  const size = config.font_size || defaultConfig.font_size;
+
+  document.documentElement.style.setProperty('--bg', bg);
+  document.body.style.fontFamily = `${font}, DM Sans, sans-serif`;
+
+  // Hero
+  const heroSection = document.getElementById('inicio');
+  if (heroSection) heroSection.style.background = `linear-gradient(135deg, ${bg}f7 0%, ${secondary}d9 50%, ${bg}eb 100%)`;
+
+  // Text updates
+  const heroTitle = document.getElementById('hero-title');
+  if (heroTitle) {
+    heroTitle.textContent = config.hero_title || defaultConfig.hero_title;
+    heroTitle.style.fontFamily = `Playfair Display, ${font}, serif`;
+    heroTitle.style.fontSize = `${size * 3.5}px`;
+  }
+  const heroSub = document.getElementById('hero-subtitle');
+  if (heroSub) {
+    heroSub.textContent = config.hero_subtitle || defaultConfig.hero_subtitle;
+    heroSub.style.fontSize = `${size * 1.15}px`;
+  }
+  const heroCta = document.getElementById('hero-cta');
+  if (heroCta) {
+    heroCta.querySelector('span').textContent = config.cta_text || defaultConfig.cta_text;
+    heroCta.style.backgroundColor = primary;
+  }
+  const headerCta = document.getElementById('header-cta');
+  if (headerCta) headerCta.style.backgroundColor = primary;
+
+  const aboutTitle = document.getElementById('about-title');
+  if (aboutTitle) {
+    aboutTitle.textContent = config.about_title || defaultConfig.about_title;
+    aboutTitle.style.color = text;
+    aboutTitle.style.fontFamily = `Playfair Display, ${font}, serif`;
+  }
+  const aboutText = document.getElementById('about-text');
+  if (aboutText) aboutText.textContent = config.about_text || defaultConfig.about_text;
+
+  const whatsapp = document.getElementById('whatsapp-display');
+  if (whatsapp) whatsapp.textContent = config.whatsapp_number || defaultConfig.whatsapp_number;
+  const address = document.getElementById('address-display');
+  if (address) address.textContent = config.company_address || defaultConfig.company_address;
+
+  // Accent color on buttons and elements
+  document.querySelectorAll('.bg-accent').forEach(el => el.style.backgroundColor = primary);
+  document.querySelectorAll('.text-accent').forEach(el => el.style.color = primary);
+  document.querySelectorAll('.border-accent').forEach(el => el.style.borderColor = primary);
+
+  // Navy backgrounds
+  document.querySelectorAll('section.bg-navy, footer.bg-navy').forEach(el => el.style.backgroundColor = bg);
+  document.querySelectorAll('.bg-navyLight').forEach(el => el.style.backgroundColor = secondary);
+
+  // Surface backgrounds
+  document.querySelectorAll('section.bg-surface').forEach(el => el.style.backgroundColor = surface);
+
+  // Headings color
+  document.querySelectorAll('.text-navy').forEach(el => el.style.color = text);
+}
+
+// Element SDK
+window.elementSdk.init({
+  defaultConfig,
+  onConfigChange: async (config) => applyConfig(config),
+  mapToCapabilities: (config) => ({
+    recolorables: [
+      { get: () => config.background_color || defaultConfig.background_color, set: (v) => { config.background_color = v; window.elementSdk.setConfig({ background_color: v }); } },
+      { get: () => config.surface_color || defaultConfig.surface_color, set: (v) => { config.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); } },
+      { get: () => config.text_color || defaultConfig.text_color, set: (v) => { config.text_color = v; window.elementSdk.setConfig({ text_color: v }); } },
+      { get: () => config.primary_action_color || defaultConfig.primary_action_color, set: (v) => { config.primary_action_color = v; window.elementSdk.setConfig({ primary_action_color: v }); } },
+      { get: () => config.secondary_action_color || defaultConfig.secondary_action_color, set: (v) => { config.secondary_action_color = v; window.elementSdk.setConfig({ secondary_action_color: v }); } },
+    ],
+    borderables: [],
+    fontEditable: {
+      get: () => config.font_family || defaultConfig.font_family,
+      set: (v) => { config.font_family = v; window.elementSdk.setConfig({ font_family: v }); }
+    },
+    fontSizeable: {
+      get: () => config.font_size || defaultConfig.font_size,
+      set: (v) => { config.font_size = v; window.elementSdk.setConfig({ font_size: v }); }
+    }
+  }),
+  mapToEditPanelValues: (config) => new Map([
+    ['hero_title', config.hero_title || defaultConfig.hero_title],
+    ['hero_subtitle', config.hero_subtitle || defaultConfig.hero_subtitle],
+    ['cta_text', config.cta_text || defaultConfig.cta_text],
+    ['about_title', config.about_title || defaultConfig.about_title],
+    ['about_text', config.about_text || defaultConfig.about_text],
+    ['whatsapp_number', config.whatsapp_number || defaultConfig.whatsapp_number],
+    ['company_address', config.company_address || defaultConfig.company_address],
+    ['instagram_handle', config.instagram_handle || defaultConfig.instagram_handle],
+  ])
+});
+
+// Header scroll effect
+const header = document.getElementById('header');
+const wrapper = document.getElementById('app-wrapper');
+wrapper.addEventListener('scroll', () => {
+  if (wrapper.scrollTop > 50) {
+    header.style.background = 'rgba(10,22,40,0.95)';
+    header.style.backdropFilter = 'blur(12px)';
+    header.style.boxShadow = '0 4px 30px rgba(0,0,0,0.2)';
+  } else {
+    header.style.background = 'transparent';
+    header.style.backdropFilter = 'none';
+    header.style.boxShadow = 'none';
+  }
+});
+
+// Mobile menu
+document.getElementById('menu-toggle').addEventListener('click', () => document.getElementById('mobile-menu').classList.add('open'));
+document.getElementById('menu-close').addEventListener('click', () => document.getElementById('mobile-menu').classList.remove('open'));
+document.querySelectorAll('.mobile-nav').forEach(a => a.addEventListener('click', () => document.getElementById('mobile-menu').classList.remove('open')));
+
+// Scroll reveal
+const revealElements = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+}, { threshold: 0.1 });
+revealElements.forEach(el => observer.observe(el));
+
+// Form
+document.getElementById('contact-form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const btn = e.target.querySelector('button[type="submit"]');
+  btn.disabled = true;
+  btn.innerHTML = '<span>Enviando...</span>';
+  setTimeout(() => {
+    document.getElementById('form-success').classList.remove('hidden');
+    btn.disabled = false;
+    btn.innerHTML = '<i data-lucide="send" style="width:16px;height:16px;"></i><span>Enviar Solicitação</span>';
+    if (typeof lucide !== 'undefined') lucide.createIcons();
+    e.target.reset();
+  }, 1500);
+});
+
+// Init Lucide
+if (typeof lucide !== 'undefined') lucide.createIcons();
+</script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9f1f69c7b6d0c618',t:'MTc3NzE0MTc2Ni4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
+
